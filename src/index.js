@@ -7,7 +7,8 @@ import { PORT } from "./config/serverConfig.js";
 import apiRouter from "./routes/apiRoutes.js";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import messageHandler from "./controllers/messageSocketController.js";
+import messageSocketHandlers from "./controllers/messageSocketController.js";
+import channelSocketHandlers from "./controllers/channelSocketController.js";
 
 const app = express();
 const server = createServer(app);
@@ -27,7 +28,8 @@ app.get("/ping", (req, res) => {
 });
 
 io.on("connection", (socket) => {
-  messageHandler(io, socket);
+  messageSocketHandlers(io, socket);
+  channelSocketHandlers(io, socket);
 });
 
 const startServer = async () => {

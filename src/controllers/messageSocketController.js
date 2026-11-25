@@ -4,7 +4,7 @@ import {
   NEW_MESSAGE_RECEIVED_EVENT
 } from "../utils/common/eventConstants.js";
 
-export default function messageHandlers(io, socket) {
+export default function messageSocketHandlers(io, socket) {
   socket.on(NEW_MESSAGE_EVENT, async function createMessageHandler(data, cb) {
     console.log(data, typeof data);
     const { channelId } = data;
