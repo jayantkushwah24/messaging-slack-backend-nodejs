@@ -59,7 +59,8 @@ export const signInService = async (data) => {
       username: user.username,
       email: user.email,
       avatar: user.avatar,
-      token: createJWT({ id: user._id, email: user.email })
+      token: createJWT({ id: user._id, email: user.email }),
+      _id: user._id
     };
   } catch (error) {
     console.log("User service error: ", error);
